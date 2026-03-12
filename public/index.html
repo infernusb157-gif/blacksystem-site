@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Black System — Bot WhatsApp</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, Helvetica, sans-serif; }
+    body { animation: fadeIn 1.2s ease; background: linear-gradient(135deg, #0f0f0f, #1a0000); color: #f5f5f5; line-height: 1.6; }
+    header { padding: 80px 20px; text-align: center; background: radial-gradient(circle at top, #330000, #000); }
+    header h1 { font-size: 3rem; color: #e60000; margin-bottom: 10px; }
+    header p { font-size: 1.2rem; max-width: 800px; margin: 0 auto; }
+    section { padding: 60px 20px; max-width: 1100px; margin: auto; }
+    h2 { color: #ff2b2b; margin-bottom: 20px; border-left: 4px solid #ff2b2b; padding-left: 10px; }
+   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+   .card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 18px; box-shadow: 0 0 15px rgba(0,0,0,0.5); }
+   .card h3 { color: #ff6666; margin-bottom: 8px; font-size: 1.05rem; }
+   .muted { color: #bbb; font-size: 0.95rem; }
+    ul { margin-left: 20px; } li { margin-bottom: 8px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    table th, table td { border: 1px solid rgba(255,255,255,0.2); padding: 10px; text-align: center; }
+    table th { background: rgba(255,0,0,0.2); }
+    footer { animation: fadeInUp 1s ease; text-align: center; padding: 30px 20px; background: #000; color: #aaa; }
+   .highlight { color: #ff4d4d; font-weight: bold; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Hotspot invisível no canto inferior direito (triple-click) */
+    #adminHotspot{ position: fixed; right: 0; bottom: 0; width: 48px; height: 48px; z-index: 9998; background: transparent; }
+
+    /* Painel Admin (começa oculto; aparece após triple-click) */
+   .admin { position: fixed; right: 16px; bottom: 16px; background: rgba(20,0,0,0.9); backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 12px; width: 360px; box-shadow: 0 10px 30px rgba(0,0,0,.5); z-index: 9999; display: none; }
+   .admin h3 { margin: 0 0 8px; font-size: 16px; color: #ff4d4d; }
+   .admin input { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.18); background: #0f0f18; color: #fff; margin: 6px 0; }
+   .admin button { width: 100%; padding: 10px; border: 0; border-radius: 10px; background: #e60000; color: #fff; font-weight: 700; cursor: pointer; }
+   .admin button:hover { background: #ff2b2b; }
+   .log { max-height: 300px; overflow: auto; margin-top: 10px; border-top: 1px solid rgba(255,255,255,0.12); padding-top: 8px; font-size: 12px; }
+   .log table th,.log table td { padding: 6px 4px; }
+   .badge { display:inline-block; padding:2px 8px; border-radius:999px; background:#1a1a2b; border:1px solid rgba(255,255,255,0.2); color:#cbd; font-size:12px;}
+   .topbar { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px; }
+   .ghost { background: transparent; border:1px solid rgba(255,255,255,0.2); }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🖤 Black System</h1>
+  <p>Bem-vindo ao <span class="highlight">Black System</span>, um bot de WhatsApp gratuito para administrar grupos, com economia, pets, mídia e ferramentas de moderação.</p>
+  <div style="margin-top:30px;display:flex;gap:15px;flex-wrap:wrap;justify-content:center;">
+    <a href="https://wa.me/5516997046779" target="_blank" style="display:inline-block;background:#e60000;color:#fff;padding:15px 30px;border-radius:30px;text-decoration:none;font-size:1.1rem;box-shadow:0 0 20px rgba(230,0,0,0.6);">📲 Falar com o Dono</a>
+    <a href="https://wa.me/5516994542392" target="_blank" style="display:inline-block;background:#111;color:#fff;padding:15px 30px;border-radius:30px;text-decoration:none;font-size:1.1rem;border:1px solid #e60000;box-shadow:0 0 20px rgba(0,0,0,0.6);">💬 Falar com a Co-Dona</a>
+  </div>
+</header>
+
+<section>
+  <h2>⭐ Por que usar o Black System?</h2>
+  <div class="card">
+    <ul>
+      <li>🚀 Automatiza tarefas chatas do grupo</li>
+      <li>🔒 Permissões seguras (Dono / Admin / Membro)</li>
+      <li>📢 Avisos rápidos com um comando</li>
+      <li>👋 Mensagens automáticas de entrada e saída</li>
+      <li>🖤 Gratuito e em evolução constante</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>👋 Apresentação</h2>
+  <div class="card">
+    <p>Eu sou o <span class="highlight">criador e programador oficial</span> do Black System. O projeto é gratuito; pedimos apenas ajuda na divulgação para crescer a comunidade.</p>
+  </div>
+</section>
+
+<section>
+  <h2>📜 Comandos do Black System</h2>
+
+  <h2 style="font-size:1.4rem; margin-top:10px;">🎉 Diversão & Utilidades</h2>
+  <div class="grid">
+    <div class="card"><h3>!menu</h3><div class="muted">Mostra o menu completo com todas as categorias.</div></div>
+    <div class="card"><h3>!ping</h3><div class="muted">Mostra status e tempo online do bot.</div></div>
+    <div class="card"><h3>!dado</h3><div class="muted">Rola um dado de 6 lados.</div></div>
+    <div class="card"><h3>!sorte</h3><div class="muted">Frase de “sorte do dia”.</div></div>
+    <div class="card"><h3>!rank</h3><div class="muted">Mostra um rank aleatório divertido.</div></div>
+    <div class="card"><h3>!zoar</h3><div class="muted">Mensagem de zoeira padrão do bot.</div></div>
+    <div class="card"><h3>!morde @pessoa</h3><div class="muted">Morde alguém (brincadeira).</div></div>
+    <div class="card"><h3>!hack</h3><div class="muted">Brincadeira de “invasão”.</div></div>
+    <div class="card"><h3>!fig</h3><div class="muted">Transforma a foto enviada em figurinha.</div></div>
+    <div class="card"><h3>!img [tema]</h3><div class="muted">Busca e envia imagem do tema (cooldown de 3 min).</div></div>
+    <div class="card"><h3>!play [nome/link]</h3><div class="muted">Baixa e envia o áudio do YouTube.</div></div>
+    <div class="card"><h3>!yt [nome/link]</h3><div class="muted">Baixa e envia o vídeo do YouTube.</div></div>
+    <div class="card"><h3>!tk [link]</h3><div class="muted">Baixa vídeo do TikTok.</div></div>
+  </div>
+
+  <h2 style="font-size:1.4rem; margin-top:26px;">💰 Economia</h2>
+  <div class="grid">
+    <div class="card"><h3>!register Nome</h3><div class="muted">Registra seu nome no bot.</div></div>
+    <div class="card"><h3>!perfil</h3><div class="muted">Mostra nível, XP, carteira, banco, relacionamento e inventário.</div></div>
+    <div class="card"><h3>!inventario</h3><div class="muted">Lista seus itens e espaço usado/total.</div></div>
+    <div class="card"><h3>!carteira</h3><div class="muted">Exibe seu saldo na carteira.</div></div>
+    <div class="card"><h3>!banco</h3><div class="muted">Mostra carteira, banco e total.</div></div>
+    <div class="card"><h3>!depositar [valor]</h3><div class="muted">Move coins da carteira para o banco.</div></div>
+    <div class="card"><h3>!sacar [valor]</h3><div class="muted">Move coins do banco para a carteira.</div></div>
+    <div class="card"><h3>!pix /!transferir [valor] @pessoa</h3><div class="muted">Transfere coins para outro usuário.</div></div>
+    <div class="card"><h3>!daily</h3><div class="muted">Recompensa diária (24h).</div></div>
+    <div class="card"><h3>!trabalhar</h3><div class="muted">Ganha coins (cooldown 10 min).</div></div>
+    <div class="card"><h3>!minerar</h3><div class="muted">Minera e pode ganhar coins (cooldown 5 min).</div></div>
+    <div class="card"><h3>!pescar</h3><div class="muted">Pesca e vende o peixe por coins (cooldown 3 min).</div></div>
+    <div class="card"><h3>!cassino</h3><div class="muted">Aposta 500 coins (50% de chance).</div></div>
+    <div class="card"><h3>!assaltar</h3><div class="muted">Assalto com chance de ganho alto ou prisão.</div></div>
+    <div class="card"><h3>!roubar @pessoa</h3><div class="muted">Tenta roubar coins (colete protege).</div></div>
+    <div class="card"><h3>!sequestrar @pessoa</h3><div class="muted">Tenta sequestrar e pegar 5% do banco (cooldown 2 dias; colete protege).</div></div>
+  </div>
+
+  <h2 style="font-size:1.4rem; margin-top:26px;">🛒 Loja & Pets</h2>
+  <div class="grid">
+    <div class="card"><h3>!loja</h3><div class="muted">Lista itens: coletes, mochilas, tickets de nível e pets.</div></div>
+    <div class="card"><h3>!comprar [item]</h3><div class="muted">Compra um item da loja.</div></div>
+    <div class="card"><h3>!colete</h3><div class="muted">Ativa o colete (4 cargas contra roubos/sequestro).</div></div>
+    <div class="card"><h3>!petcoin</h3><div class="muted">Coleta a renda diária dos pets (24h).</div></div>
+  </div>
+
+  <h2 style="font-size:1.4rem; margin-top:26px;">💖 Relacionamento</h2>
+  <div class="grid">
+    <div class="card"><h3>!casar @pessoa</h3><div class="muted">Pede em casamento (não permite se já for casado).</div></div>
+    <div class="card"><h3>!divorcia</h3><div class="muted">Separa o casal (custa 5k coins; remove filho).</div></div>
+    <div class="card"><h3>!beijar @pessoa</h3><div class="muted">Beija seu par (só casados).</div></div>
+    <div class="card"><h3>!ship @a @b</h3><div class="muted">Calcula compatibilidade (bloqueia casados).</div></div>
+    <div class="card"><h3>!filho</h3><div class="muted">Adota um filho (só para casados).</div></div>
+    <div class="card"><h3>!bolsafamilia</h3><div class="muted">Coleta bolsa família (1h) se tiver filho.</div></div>
+  </div>
+
+  <h2 style="font-size:1.4rem; margin-top:26px;">🏆 Competição</h2>
+  <div class="grid">
+    <div class="card"><h3>!camp</h3><div class="muted">Inicia competição semanal de comandos no grupo (owner).</div></div>
+    <div class="card"><h3>!campf</h3><div class="muted">Finaliza a competição no grupo (owner).</div></div>
+    <div class="card"><h3>!rankcamp</h3><div class="muted">Mostra o ranking da competição do grupo.</div></div>
+    <div class="card"><h3>!topniveis</h3><div class="muted">Ranking global de níveis.</div></div>
+  </div>
+
+  <h2 style="font-size:1.4rem; margin-top:26px;">🛡️ Administração do Grupo</h2>
+  <div class="grid">
+    <div class="card"><h3>!registergrupo [Nome]</h3><div class="muted">Registra o grupo e ativa recursos (owner).</div></div>
+    <div class="card"><h3>!retirargrupo</h3><div class="muted">Remove o registro do grupo (owner).</div></div>
+    <div class="card"><h3>!addtemp &lt;groupId&gt; &lt;tempo&gt;</h3><div class="muted">Adiciona tempo de licença (ex.: 7d, 12h, 1a2m3d4h5min6s) (owner).</div></div>
+    <div class="card"><h3>!rrtemp &lt;groupId&gt; &lt;tempo&gt;</h3><div class="muted">Remove tempo de licença (owner).</div></div>
+    <div class="card"><h3>!temp</h3><div class="muted">Mostra tempo restante da licença do grupo.</div></div>
+    <div class="card"><h3>!addadv</h3><div class="muted">Adiciona 1 advertência ao grupo (máx 3) (owner).</div></div>
+    <div class="card"><h3>!rradv</h3><div class="muted">Remove 1 advertência do grupo (owner).</div></div>
+    <div class="card"><h3>!painel</h3><div class="muted">Painel de gerenciamento dos grupos (owner).</div></div>
+    <div class="card"><h3>!all</h3><div class="muted">Marca todos do grupo (owner/admin do grupo).</div></div>
+    <div class="card"><h3>!stop /!start</h3><div class="muted">Desliga/liga o bot globalmente (owner).</div></div>
+  </div>
+</section>
+
+<section>
+  <h2>🔐 Sistema Interno</h2>
+  <div class="card">
+    <ul>
+      <li>✔️ Logs no terminal</li>
+      <li>✔️ Permissões: Dono / Admin / Membro</li>
+      <li>✔️ Anti-flood: limite de comandos por janela de tempo</li>
+    </ul>
+  </div>
+
+  <h2>🧠 Permissões Resumidas</h2>
+  <div class="card">
+    <table>
+      <tr><th>Comando</th><th>Membro</th><th>Admin</th><th>Dono</th></tr>
+      <tr><td>!menu,!perfil,!daily,!trabalhar, etc.</td><td>✅</td><td>✅</td><td>✅</td></tr>
+      <tr><td>!addtemp /!rrtemp /!registergrupo /!retirargrupo /!painel /!stop /!start</td><td>❌</td><td>❌</td><td>✅</td></tr>
+      <tr><td>!all</td><td>❌</td><td>✅</td><td>✅</td></tr>
+      <tr><td>Boas-vindas / Saída</td><td>❌</td><td>✅</td><td>✅</td></tr>
+    </table>
+  </div>
+</section>
+
+<footer>
+  <p>🖤 Black System © 2026 — Bot WhatsApp Gratuito</p>
+  <p>Ajude a divulgar e fortalecer o projeto</p>
+</footer>
+
+<!-- Hotspot invisível para abrir o painel (triple-click) -->
+<div id="adminHotspot" aria-hidden="true" title=""></div>
+
+<!-- Painel Admin (começa oculto; aparece após triple-click) -->
+<div class="admin" id="adminBox">
+  <h3>🔐 Admin</h3>
+  <div id="loginForm">
+    <input id="user" placeholder="usuário" autocomplete="username" />
+    <input id="pass" type="password" placeholder="senha" autocomplete="current-password" />
+    <button id="btnLogin">Entrar</button>
+  </div>
+  <div id="panel" style="display:none">
+    <div class="topbar">
+      <div><b>Acessos</b> <span class="badge" id="total">0</span></div>
+      <button id="btnLogout" class="ghost">Sair</button>
+    </div>
+    <div class="log">
+      <table id="tbl">
+        <thead><tr><th>Quando</th><th>IP</th><th>User-Agent</th><th>Ref</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+  const $ = (s)=>document.querySelector(s);
+  const adminBox = $("#adminBox");
+  const loginForm = $("#loginForm");
+  const panel = $("#panel");
+  const tblBody = $("#tbl tbody");
+  const total = $("#total");
+  let timer = null;
+
+  // Triple-click no canto inferior direito para revelar o painel
+  (function(){
+    const hotspot = document.getElementById('adminHotspot');
+    let clicks = 0, timerClick = null;
+    hotspot.addEventListener('click', ()=>{
+      clicks++;
+      if (timerClick) clearTimeout(timerClick);
+      timerClick = setTimeout(()=>{ clicks = 0; }, 600);
+      if (clicks >= 3) {
+        clicks = 0;
+        adminBox.style.display = 'block';
+        const u = document.getElementById('user'); if (u) u.focus();
+      }
+    });
+  })();
+
+  async function fetchAccess(){
+    const r = await fetch('/api/access', { credentials:'include' });
+    if (r.status === 401) { showLogin(); return; }
+    const j = await r.json();
+    total.textContent = j.total;
+    tblBody.innerHTML = j.items.map(it=>`<tr>
+      <td>${it.when}</td>
+      <td><code>${it.ip}</code></td>
+      <td title="${(it.ua||'').replace(/"/g,'&quot;')}">${(it.ua||'').slice(0,80)}</td>
+      <td>${(it.ref||'').slice(0,40)}</td>
+    </tr>`).join('');
+  }
+  function showPanel(){
+    loginForm.style.display='none';
+    panel.style.display='block';
+    fetchAccess();
+    if (timer) clearInterval(timer);
+    timer = setInterval(fetchAccess, 10000);
+  }
+  function showLogin(){
+    panel.style.display='none';
+    loginForm.style.display='block';
+    if (timer) clearInterval(timer);
+  }
+  document.getElementById("btnLogin").onclick = async ()=>{
+    const user = document.getElementById("user").value.trim();
+    const pass = document.getElementById("pass").value;
+    const r = await fetch('/api/login', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ user, pass }),
+      credentials:'include'
+    });
+    if (r.ok) { showPanel(); } else { alert('Usuário ou senha inválidos'); }
+  };
+  document.getElementById("btnLogout").onclick = async ()=>{
+    await fetch('/api/logout', { method:'POST', credentials:'include' });
+    showLogin();
+  };
+  // tenta abrir direto se já tiver cookie
+  fetch('/api/access', { credentials:'include' }).then(r=>{ if (r.ok) { adminBox.style.display='block'; showPanel(); } });
+</script>
+</body>
+</html>
