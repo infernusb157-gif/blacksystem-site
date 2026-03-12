@@ -1,0 +1,4 @@
+node_modules/
+access.json
+.DS_Store
+.env
